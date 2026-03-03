@@ -11,8 +11,6 @@ const dbConnect=async()=>{
        })
        .catch((err)=>{
         console.log(err);
-        console.log(process.env.MONGO_URI);
-
        })
     }
 
