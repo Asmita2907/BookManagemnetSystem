@@ -1,6 +1,7 @@
 const express=require("express");
 const dbConnect=require("./database");
 const router = require("./routes/bookRoute");
+require("dotenv").config();
 
 const port=8000;
 
