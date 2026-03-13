@@ -11,7 +11,7 @@ const bookSchema=new mongoose.Schema({
     },
     PublishDate:{
         type:Date,
-        required:true
+        required:false
     },
     Price:{
         type:Number,
@@ -21,6 +21,10 @@ const bookSchema=new mongoose.Schema({
         type:String,
         required:false
     },
+    Image:{
+        type:String,
+        required:false
+    }
 },{timestamps:true})
 
  const book= mongoose.model("book",bookSchema);

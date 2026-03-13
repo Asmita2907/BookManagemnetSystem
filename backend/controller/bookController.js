@@ -1,16 +1,16 @@
 const book = require("../model/book");
-const handleBookController = async (req, res) => {
 
+const handleBookController = async (req, res) => {
     try {
 
         console.log(1)
         const data = req.body; //req.body contains user data sens from postman
         console.log(data);
-        if (!data.BookTitle || !data.BookAuthor || !data.Price || !data.PublishDate) {
-            return res.status(400).json({ Message: "all fields are required", Success: false })
+        if (!data.BookTitle || !data.BookAuthor || !data.Price) {
+            return res.status(400).json({ Message: "Title, Author, and Price are required", Success: false })
         }
 
-        const bookdata = await book.insertOne(data); //Sends data to MongoDB,Saves it inside books collection,Waits for result (await)
+        const bookdata = await book.create(data); //Sends data to MongoDB,Saves it inside books collection,Waits for result (await)
         //book-model class
         if (bookdata) {
             return res.status(200).json({ Message: "book added successfully", Success: true })
@@ -19,7 +19,6 @@ const handleBookController = async (req, res) => {
     } catch (err) {
         console.log(err);
         return res.status(500).json({ Message: "internal server error", Success: false })
-
     }
 }
 
@@ -28,7 +27,6 @@ const handleBookListController = async (req, res) => {
     try {
         console.log(1);
         const booklist = await book.find({});
-        //book.deleteone({_id:data.Id})
         console.log(2);
 
         if (booklist) {
@@ -39,25 +37,6 @@ const handleBookListController = async (req, res) => {
             })
         }
         return res.status(400).json({ Message: "details not fetched successfully", Success: false })
-    } catch (err) {
-        return res.status(500).json({ Message: err.message, Success: false })
-    }
-}
-
-//find one
-const handleBookFindController = async (req, res) => {
-    try {
-        const data = req.body;
-        console.log(data);
-        const b = await book.findById(data.Id);
-
-        if (b) {
-            return res.status(200).json({
-                Message: "book  find successfully", Success: true,
-                Book: b
-            })
-        }
-        return res.status(400).json({ Message: "book not found", Success: false })
     } catch (err) {
         return res.status(500).json({ Message: err.message, Success: false })
     }
